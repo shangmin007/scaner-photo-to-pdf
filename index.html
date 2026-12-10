@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#5856d6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="扫描器" />
+  <title>扫描器</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <rect x="7" y="12" width="10" height="7" rx="1"></rect>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>扫描器</h1>
+          <p>拍照 · 导入 · 合成 PDF</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" aria-label="设置" title="设置">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="content">
+      <!-- 空状态引导 -->
+      <section id="emptyState" class="empty-state">
+        <div class="empty-illustration">
+          <svg viewBox="0 0 120 120" width="110" height="110">
+            <rect x="24" y="18" width="60" height="76" rx="8" fill="#ece9ff"/>
+            <rect x="34" y="30" width="40" height="30" rx="4" fill="#c9c2ff"/>
+            <circle cx="60" cy="45" r="6" fill="#fff"/>
+            <path d="M36 58 L47 44 L58 58 Z" fill="#7d76e8"/>
+            <path d="M50 58 L62 42 L74 58 Z" fill="#5856d6"/>
+            <rect x="34" y="68" width="40" height="4" rx="2" fill="#b9b1f5"/>
+            <rect x="34" y="78" width="28" height="4" rx="2" fill="#b9b1f5"/>
+            <circle cx="84" cy="82" r="20" fill="#5856d6"/>
+            <path d="M78 82 h12 M84 76 v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2>把图片变成 PDF</h2>
+        <p>拍照或从相册选图，一键合成 PDF 文件</p>
+      </section>
+
+      <!-- 操作区 -->
+      <section class="actions">
+        <button class="action-card primary" id="takePhotoBtn">
+          <span class="action-icon camera">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </span>
+          <span class="action-info">
+            <strong>拍照生成</strong>
+            <small>调用摄像头，连续拍摄多张</small>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+
+        <button class="action-card" id="importBtn">
+          <span class="action-icon gallery">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </span>
+          <span class="action-info">
+            <strong>从相册导入</strong>
+            <small>一次选择多张图片</small>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </section>
+
+      <!-- 图片列表 -->
+      <section id="listSection" class="list-section hidden">
+        <div class="section-head">
+          <h3>已添加图片 <span id="imageCount" class="count">0</span></h3>
+          <div class="head-actions">
+            <button class="text-btn" id="addMoreBtn">+ 继续添加</button>
+            <button class="text-btn danger" id="clearAllBtn">清空</button>
+          </div>
+        </div>
+        <div class="hint">长按或拖动 <span class="drag-dot">⠿</span> 调整顺序 · 点击图片可预览</div>
+        <ul id="imageList" class="image-list"></ul>
+      </section>
+    </main>
+
+    <!-- 底部生成栏 -->
+    <div id="bottomBar" class="bottom-bar hidden">
+      <div class="summary">
+        <span id="summaryText">共 0 张图片</span>
+      </div>
+      <button class="generate-btn" id="generateBtn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+        生成 PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- 设置面板 -->
+  <div id="settingsSheet" class="sheet-overlay hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>PDF 设置</h3>
+        <button class="close-btn" data-close="settingsSheet">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="field">
+          <label>纸张大小</label>
+          <select id="pageSize">
+            <option value="a4">A4</option>
+            <option value="letter">信纸</option>
+            <option value="a5">A5</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>页面方向</label>
+          <div class="seg">
+            <button class="seg-btn active" data-orientation="portrait">纵向</button>
+            <button class="seg-btn" data-orientation="landscape">横向</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>图片质量 <span id="qualityVal" class="field-val">0.92</span></label>
+          <input type="range" id="quality" min="0.5" max="1" step="0.01" value="0.92" />
+          <small>越高越清晰，文件也越大</small>
+        </div>
+        <div class="field">
+          <label>页边距 <span id="marginVal" class="field-val">10 毫米</span></label>
+          <input type="range" id="margin" min="0" max="25" step="1" value="10" />
+        </div>
+        <div class="field toggle-field">
+          <label>每张图片一页</label>
+          <input type="checkbox" id="onePerPage" checked />
+        </div>
+        <div class="field toggle-field">
+          <label>拍照自动去阴影增强</label>
+          <input type="checkbox" id="autoEnhance" checked />
+          <small style="display:block;color:var(--text-2);font-size:12px;margin-top:4px;">拍照后自动消除阴影、校正偏黄光照，提升文字清晰度</small>
+        </div>
+        <div class="field">
+          <label>默认文件名</label>
+          <input type="text" id="fileName" value="我的PDF" placeholder="输入文件名" />
+        </div>
+        <div class="version-info">扫描器 · 版本 <span id="appVersion">1.0</span></div>
+      </div>
+      <div class="sheet-foot">
+        <button class="primary-btn" data-close="settingsSheet">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图片预览 -->
+  <div id="previewOverlay" class="preview-overlay hidden">
+    <div class="preview-top">
+      <span id="previewTitle">预览</span>
+      <button class="preview-close" id="previewClose">✕</button>
+    </div>
+    <div class="preview-center"><img id="previewImg" src="" alt="预览" /></div>
+    <div class="preview-bottom">
+      <button id="previewPrev">◀ 上一张</button>
+      <span id="previewIndex">1 / 1</span>
+      <button id="previewNext">下一张 ▶</button>
+    </div>
+  </div>
+
+  <!-- 生成进度 -->
+  <div id="progressOverlay" class="progress-overlay hidden">
+    <div class="progress-card">
+      <div class="spinner"></div>
+      <h3 id="progressTitle">正在生成 PDF…</h3>
+      <p id="progressText">准备中</p>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- 保存面板 -->
+  <div id="saveSheet" class="sheet-overlay hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>PDF 已生成</h3>
+        <button class="close-btn" data-close="saveSheet">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="pdf-info">
+          <div class="pdf-badge">PDF</div>
+          <div class="pdf-meta">
+            <strong id="pdfName">文件.pdf</strong>
+            <span id="pdfSize">0 千字节 · 0 页</span>
+          </div>
+        </div>
+        <p class="save-tip">选择操作：</p>
+        <button class="save-option primary" id="viewPdf">
+          <span class="so-icon">📄</span>
+          <span><strong>查看 PDF</strong><small>用手机自带阅读器打开预览</small></span>
+          <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+        <button class="save-option" id="sharePdf">
+          <span class="so-icon">📤</span>
+          <span><strong>分享发送</strong><small>通过微信、QQ 等应用发送</small></span>
+          <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+        <button class="save-option" id="saveToDevice">
+          <span class="so-icon">💾</span>
+          <span><strong>保存到手机</strong><small>选择本地文件夹保存</small></span>
+          <svg class="chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+      <div class="sheet-foot">
+        <button class="ghost-btn" data-close="saveSheet">稍后再说</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 连续拍照相机界面 -->
+  <div id="cameraView" class="camera-view hidden">
+    <video id="cameraVideo" autoplay playsinline muted></video>
+    <div id="focusRing" class="focus-ring"></div>
+    <canvas id="cameraCanvas" hidden></canvas>
+    <div class="camera-top">
+      <button id="cameraClose" class="camera-top-btn" title="结束拍照">✕ 结束拍照</button>
+      <span id="cameraCount" class="camera-count">本次已拍 0 张</span>
+    </div>
+    <div class="camera-zoom">
+      <button id="zoomOutBtn" class="zoom-btn" title="缩小">−</button>
+      <input type="range" id="zoomRange" min="1" max="5" step="0.1" value="1" aria-label="变焦" />
+      <button id="zoomInBtn" class="zoom-btn" title="放大">＋</button>
+      <span id="zoomLabel" class="zoom-label">1.0×</span>
+    </div>
+    <div class="camera-bottom">
+      <button id="switchCamBtn" class="camera-side-btn" title="切换摄像头">🔄</button>
+      <button id="shutterBtn" class="shutter-btn" title="拍照"><span></span></button>
+      <button id="cameraDone" class="camera-done-btn">完成</button>
+    </div>
+    <div class="camera-tip">点圆点拍照可连续拍多张 · 拖动变焦条或双指捏合缩放 · 点「结束拍照/完成」返回</div>
+  </div>
+
+  <!-- 图片调整（文档裁剪 / 去背景 / 拉直） -->
+  <div id="editorOverlay" class="editor-overlay hidden">
+    <div class="editor-top">
+      <button id="editorCancel" class="editor-top-btn">✕ 取消</button>
+      <span class="editor-title">调整图片</span>
+      <button id="editorReset" class="editor-top-btn">↺ 还原</button>
+    </div>
+    <div class="editor-stage-wrap" id="editorStageWrap">
+      <div class="editor-stage" id="editorStage">
+        <img id="editorImg" src="" alt="调整预览" />
+        <svg id="editorSvg" preserveAspectRatio="none">
+          <polygon id="cropPoly" points="" />
+          <line class="crop-edge" data-edge="0" />
+          <line class="crop-edge" data-edge="1" />
+          <line class="crop-edge" data-edge="2" />
+          <line class="crop-edge" data-edge="3" />
+          <circle class="crop-handle" data-corner="0" r="14" />
+          <circle class="crop-handle" data-corner="1" r="14" />
+          <circle class="crop-handle" data-corner="2" r="14" />
+          <circle class="crop-handle" data-corner="3" r="14" />
+        </svg>
+      </div>
+    </div>
+    <div class="editor-tip" id="editorTip">拖动四角框选文档区域，或点「自动识别」</div>
+    <div class="editor-toolbar">
+      <button id="autoDetectBtn" class="editor-tool">🔍 自动识别</button>
+      <button id="straightenBtn" class="editor-tool active">📐 拉直校正</button>
+      <button id="editorApply" class="editor-apply">✓ 应用</button>
+    </div>
+  </div>
+
+  <!-- PDF 内置预览 -->
+  <div id="pdfViewer" class="pdf-viewer hidden">
+    <div class="pdf-viewer-top">
+      <button id="pdfViewerClose" class="editor-top-btn">✕ 关闭</button>
+      <span id="pdfViewerTitle" class="editor-title">PDF 预览</span>
+      <button id="pdfViewerOpenApp" class="editor-top-btn">↗ 其他应用</button>
+    </div>
+    <div id="pdfPages" class="pdf-pages"></div>
+    <div class="pdf-viewer-foot">
+      <span id="pdfPageInfo">第 1 / 1 页</span>
+      <span class="pdf-foot-tip">双指缩放 · 上下滑动查看</span>
+    </div>
+  </div>
+
+  <!-- 提示 -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- 隐藏的文件输入 -->
+  <input type="file" id="fileInput" accept="image/*" multiple hidden />
+  <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
+
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="lib/pdfjs/pdf.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

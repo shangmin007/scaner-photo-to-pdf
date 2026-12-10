@@ -1,0 +1,17 @@
+{
+  "appId": "com.photo2pdf.app",
+  "appName": "扫描器",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "Camera": {
+      "androidPermission": "android.permission.CAMERA"
+    }
+  }
+}

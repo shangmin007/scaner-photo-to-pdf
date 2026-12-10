@@ -1,0 +1,35 @@
+# 本地构建工具链（JDK / Android SDK / Gradle，约 85MB，不入库）
+.buildtools/
+
+# npm 依赖（可 npm install 恢复）
+node_modules/
+
+# 构建产物
+*.apk
+*.aab
+*.dex
+*.class
+build/
+.gradle/
+android/app/build/
+android/build/
+android/.gradle/
+android/capacitor-cordova-android-plugins/build/
+
+# 本机 SDK 路径配置（含个人路径）
+android/local.properties
+
+# 编辑器 / 系统临时文件
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+
+# 测试/实验临时产物
+.buildtools/
+*.ppm
+exp_*.png
+sim_*.png
+rad_*.png
+*_result.png
