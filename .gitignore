@@ -33,3 +33,7 @@ exp_*.png
 sim_*.png
 rad_*.png
 *_result.png
+
+# Python 缓存
+__pycache__/
+*.pyc
